@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AşçıBul - Profesyonel Aşçı Bulma Platformu</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useMemo } = React;
+
+        // Lucide Icons as SVG components
+        const Search = () => (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+        );
+
+        const MapPin = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+        );
+
+        const Award = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="7" strokeWidth={2} />
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" strokeWidth={2} />
+            </svg>
+        );
+
+        const Calendar = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" strokeWidth={2} />
+                <line x1="16" y1="2" x2="16" y2="6" strokeWidth={2} />
+                <line x1="8" y1="2" x2="8" y2="6" strokeWidth={2} />
+                <line x1="3" y1="10" x2="21" y2="10" strokeWidth={2} />
+            </svg>
+        );
+
+        const ChefHat = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+        );
+
+        const Filter = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+            </svg>
+        );
+
+        const X = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        );
+
+        const ChefFinderApp = () => {
+            const [chefs] = useState([
+                {
+                    id: 1,
+                    name: "Ahmet Yılmaz",
+                    age: 35,
+                    experience: 12,
+                    specialty: "İtalyan Mutfağı",
+                    region: "İstanbul - Beşiktaş",
+                    image: "👨‍🍳",
+                    phone: "0532 XXX XX XX",
+                    rating: 4.8
+                },
+                {
+                    id: 2,
+                    name: "Ayşe Kaya",
+                    age: 29,
+                    experience: 8,
+                    specialty: "Fransız Mutfağı",
+                    region: "İstanbul - Kadıköy",
+                    image: "👩‍🍳",
+                    phone: "0533 XXX XX XX",
+                    rating: 4.9
+                },
+                {
+                    id: 3,
+                    name: "Mehmet Demir",
+                    age: 42,
+                    experience: 18,
+                    specialty: "Türk Mutfağı",
+                    region: "Ankara - Çankaya",
+                    image: "👨‍🍳",
+                    phone: "0534 XXX XX XX",
+                    rating: 4.7
+                },
+                {
+                    id: 4,
+                    name: "Zeynep Öztürk",
+                    age: 31,
+                    experience: 10,
+                    specialty: "Japon Mutfağı",
+                    region: "İzmir - Alsancak",
+                    image: "👩‍🍳",
+                    phone: "0535 XXX XX XX",
+                    rating: 4.9
+                },
+                {
+                    id: 5,
+                    name: "Can Arslan",
+                    age: 38,
+                    experience: 15,
+                    specialty: "İtalyan Mutfağı",
+                    region: "İstanbul - Şişli",
+                    image: "👨‍🍳",
+                    phone: "0536 XXX XX XX",
+                    rating: 4.6
+                },
+                {
+                    id: 6,
+                    name: "Elif Şahin",
+                    age: 27,
+                    experience: 6,
+                    specialty: "Fransız Mutfağı",
+                    region: "Ankara - Kızılay",
+                    image: "👩‍🍳",
+                    phone: "0537 XXX XX XX",
+                    rating: 4.5
+                },
+                {
+                    id: 7,
+                    name: "Burak Çelik",
+                    age: 45,
+                    experience: 22,
+                    specialty: "Türk Mutfağı",
+                    region: "İstanbul - Fatih",
+                    image: "👨‍🍳",
+                    phone: "0538 XXX XX XX",
+                    rating: 5.0
+                },
+                {
+                    id: 8,
+                    name: "Selin Aydın",
+                    age: 33,
+                    experience: 11,
+                    specialty: "Çin Mutfağı",
+                    region: "İzmir - Bornova",
+                    image: "👩‍🍳",
+                    phone: "0539 XXX XX XX",
+                    rating: 4.7
+                }
+            ]);
+
+            const [searchTerm, setSearchTerm] = useState('');
+            const [selectedSpecialty, setSelectedSpecialty] = useState('Tümü');
+            const [selectedRegion, setSelectedRegion] = useState('Tümü');
+            const [showFilters, setShowFilters] = useState(false);
+
+            const specialties = ['Tümü', ...new Set(chefs.map(chef => chef.specialty))];
+            const regions = ['Tümü', ...new Set(chefs.map(chef => chef.region.split(' - ')[0]))];
+
+            const filteredChefs = useMemo(() => {
+                return chefs.filter(chef => {
+                    const matchesSearch = chef.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                        chef.specialty.toLowerCase().includes(searchTerm.toLowerCase());
+                    const matchesSpecialty = selectedSpecialty === 'Tümü' || chef.specialty === selectedSpecialty;
+                    const matchesRegion = selectedRegion === 'Tümü' || chef.region.startsWith(selectedRegion);
+                    
+                    return matchesSearch && matchesSpecialty && matchesRegion;
+                });
+            }, [chefs, searchTerm, selectedSpecialty, selectedRegion]);
+
+            const clearFilters = () => {
+                setSelectedSpecialty('Tümü');
+                setSelectedRegion('Tümü');
+                setSearchTerm('');
+            };
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-red-50">
+                    <header className="bg-white shadow-md sticky top-0 z-50">
+                        <div className="max-w-7xl mx-auto px-4 py-6">
+                            <div className="flex items-center justify-between mb-4">
+                                <div className="flex items-center gap-3">
+                                    <ChefHat className="w-10 h-10 text-orange-600" />
+                                    <div>
+                                        <h1 className="text-3xl font-bold text-gray-800">AşçıBul</h1>
+                                        <p className="text-sm text-gray-600">Profesyonel aşçılar bir tık uzağınızda</p>
+                                    </div>
+                                </div>
+                                <button
+                                    onClick={() => setShowFilters(!showFilters)}
+                                    className="lg:hidden flex items-center gap-2 px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors"
+                                >
+                                    <Filter className="w-5 h-5" />
+                                    Filtrele
+                                </button>
+                            </div>
+
+                            <div className="relative">
+                                <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400">
+                                    <Search />
+                                </div>
+                                <input
+                                    type="text"
+                                    placeholder="Aşçı adı veya mutfak türü ara..."
+                                    value={searchTerm}
+                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-orange-500 focus:outline-none transition-colors"
+                                />
+                            </div>
+                        </div>
+                    </header>
+
+                    <div className="max-w-7xl mx-auto px-4 py-8">
+                        <div className="flex flex-col lg:flex-row gap-8">
+                            <aside className={`lg:block ${showFilters ? 'block' : 'hidden'} lg:w-64 space-y-6`}>
+                                <div className="bg-white rounded-xl shadow-lg p-6 sticky top-24">
+                                    <div className="flex items-center justify-between mb-4">
+                                        <h2 className="text-xl font-bold text-gray-800 flex items-center gap-2">
+                                            <Filter className="w-5 h-5" />
+                                            Filtreler
+                                        </h2>
+                                        {(selectedSpecialty !== 'Tümü' || selectedRegion !== 'Tümü') && (
+                                            <button
+                                                onClick={clearFilters}
+                                                className="text-sm text-orange-600 hover:text-orange-700 flex items-center gap-1"
+                                            >
+                                                <X className="w-4 h-4" />
+                                                Temizle
+                                            </button>
+                                        )}
+                                    </div>
+
+                                    <div className="mb-6">
+                                        <label className="block text-sm font-semibold text-gray-700 mb-3">
+                                            Mutfak Uzmanlığı
+                                        </label>
+                                        <div className="space-y-2">
+                                            {specialties.map(specialty => (
+                                                <button
+                                                    key={specialty}
+                                                    onClick={() => setSelectedSpecialty(specialty)}
+                                                    className={`w-full text-left px-4 py-2 rounded-lg transition-all ${
+                                                        selectedSpecialty === specialty
+                                                            ? 'bg-orange-600 text-white shadow-md'
+                                                            : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
+                                                    }`}
+                                                >
+                                                    {specialty}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-sm font-semibold text-gray-700 mb-3">
+                                            Bölge
+                                        </label>
+                                        <div className="space-y-2">
+                                            {regions.map(region => (
+                                                <button
+                                                    key={region}
+                                                    onClick={() => setSelectedRegion(region)}
+                                                    className={`w-full text-left px-4 py-2 rounded-lg transition-all ${
+                                                        selectedRegion === region
+                                                            ? 'bg-orange-600 text-white shadow-md'
+                                                            : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
+                                                    }`}
+                                                >
+                                                    {region}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+                            </aside>
+
+                            <main className="flex-1">
+                                <div className="mb-6">
+                                    <h2 className="text-2xl font-bold text-gray-800">
+                                        {filteredChefs.length} Aşçı Bulundu
+                                    </h2>
+                                    {(selectedSpecialty !== 'Tümü' || selectedRegion !== 'Tümü') && (
+                                        <p className="text-gray-600 mt-1">
+                                            {selectedSpecialty !== 'Tümü' && `${selectedSpecialty} • `}
+                                            {selectedRegion !== 'Tümü' && selectedRegion}
+                                        </p>
+                                    )}
+                                </div>
+
+                                {filteredChefs.length === 0 ? (
+                                    <div className="bg-white rounded-xl shadow-lg p-12 text-center">
+                                        <ChefHat className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+                                        <h3 className="text-xl font-semibold text-gray-700 mb-2">
+                                            Aşçı Bulunamadı
+                                        </h3>
+                                        <p className="text-gray-500">
+                                            Arama kriterlerinize uygun aşçı bulunamadı. Filtreleri değiştirmeyi deneyin.
+                                        </p>
+                                    </div>
+                                ) : (
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        {filteredChefs.map(chef => (
+                                            <div
+                                                key={chef.id}
+                                                className="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group"
+                                            >
+                                                <div className="bg-gradient-to-r from-orange-500 to-red-500 p-6 text-white">
+                                                    <div className="flex items-start justify-between">
+                                                        <div className="flex items-center gap-4">
+                                                            <div className="text-5xl">{chef.image}</div>
+                                                            <div>
+                                                                <h3 className="text-2xl font-bold mb-1">{chef.name}</h3>
+                                                                <div className="flex items-center gap-2 text-orange-100">
+                                                                    <Award className="w-4 h-4" />
+                                                                    <span className="text-sm">{chef.specialty}</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div className="bg-white text-orange-600 px-3 py-1 rounded-full font-bold flex items-center gap-1">
+                                                            ⭐ {chef.rating}
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div className="p-6 space-y-4">
+                                                    <div className="grid grid-cols-2 gap-4">
+                                                        <div className="flex items-center gap-2 text-gray-700">
+                                                            <Calendar className="w-5 h-5 text-orange-600" />
+                                                            <div>
+                                                                <p className="text-xs text-gray-500">Yaş</p>
+                                                                <p className="font-semibold">{chef.age}</p>
+                                                            </div>
+                                                        </div>
+                                                        <div className="flex items-center gap-2 text-gray-700">
+                                                            <Award className="w-5 h-5 text-orange-600" />
+                                                            <div>
+                                                                <p className="text-xs text-gray-500">Tecrübe</p>
+                                                                <p className="font-semibold">{chef.experience} yıl</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div className="flex items-center gap-2 text-gray-700 pt-2 border-t border-gray-100">
+                                                        <MapPin className="w-5 h-5 text-orange-600 flex-shrink-0" />
+                                                        <span className="text-sm">{chef.region}</span>
+                                                    </div>
+
+                                                    <button className="w-full bg-gradient-to-r from-orange-600 to-red-600 text-white py-3 rounded-lg font-semibold hover:from-orange-700 hover:to-red-700 transition-all duration-300 transform group-hover:scale-105 shadow-md">
+                                                        İletişime Geç
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </main>
+                        </div>
+                    </div>
+
+                    <footer className="bg-gray-800 text-white mt-16 py-8">
+                        <div className="max-w-7xl mx-auto px-4 text-center">
+                            <ChefHat className="w-8 h-8 mx-auto mb-3 text-orange-400" />
+                            <p className="text-gray-300">© 2024 AşçıBul - Tüm hakları saklıdır</p>
+                            <p className="text-sm text-gray-400 mt-2">Restoranlar ve aşçılar için profesyonel buluşma platformu</p>
+                        </div>
+                    </footer>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<ChefFinderApp />, document.getElementById('root'));
+    </script>
+</body>
+</html>
